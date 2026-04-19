@@ -1,0 +1,37 @@
+How We Ran JavaInputs.jsx in the Browser
+=========================================
+
+Browsers cannot natively run `.jsx` files because JSX is a syntax extension (HTML inside JavaScript) that browsers don't understand without translation. Furthermore, browsers don't natively understand how to import React libraries simply by saying `import { useState } from "react"`.
+
+To get your code running, we needed to transform your folder into a modern Node.js React project. Here is exactly what was done:
+
+1. Created a package.json
+-------------------------
+We created a `package.json` file to manage the project dependencies. This file tells Node.js and the Node Package Manager (npm) that we need `react`, `react-dom`, and a build tool called `vite`.
+
+2. Initialized Vite
+-------------------
+We chose "Vite" as our build tool. Vite is incredibly fast and takes care of translating your JSX code into plain, browser-friendly JavaScript on the fly. 
+To configure it, we created `vite.config.js`.
+
+3. Reorganized the Files
+------------------------
+By convention, modern React projects keep their source code in a `src` folder. 
+- We created a `src` folder.
+- We moved your original `JavaInputs.jsx` file into this folder and renamed it to `App.jsx`, making it the main "App" component of our project.
+
+4. Created the Entry Points
+---------------------------
+Vite needs two main entry points to start:
+- `index.html`: The actual HTML page the browser loads. It contains a `<div id="root"></div>` where your React app will be injected.
+- `src/main.jsx`: This file is the bridge. It imports React, grabs the `<div id="root">`, and tells React to render your `App.jsx` component inside it.
+
+5. Installed Dependencies
+-------------------------
+We ran the command `npm install` in the terminal. This looked at our `package.json`, downloaded the React and Vite libraries from the internet, and placed them in a newly created `node_modules` folder.
+
+6. Started the Development Server
+---------------------------------
+Finally, we ran `npm run dev`. This command starts the Vite development server. It bundles everything together, starts a local web server (usually on http://localhost:5173), and automatically opens your default web browser to display your app.
+
+Whenever you save changes to `src/App.jsx` now, Vite will instantly update the browser so you can see your changes in real-time!
